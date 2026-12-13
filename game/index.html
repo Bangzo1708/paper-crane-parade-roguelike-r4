@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Crane Parade — a fold-chain roguelike deckbuilder</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage" aria-label="Paper Crane Parade game">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-crane" aria-hidden="true">🕊</span>
+      <div>
+        <h1>PAPER CRANE PARADE</h1>
+        <p id="tagline">fold-chain combos · 32 cards · 10 foes · 15 stops · relics &amp; BOSS</p>
+      </div>
+    </div>
+    <div id="run-stats">
+      <span class="stat" id="stat-hp" title="Health">❤ <b>72/72</b></span>
+      <span class="stat" id="stat-gold" title="Gold confetti">✦ <b>99</b></span>
+      <span class="stat" id="stat-deck" title="Cards in your deck">▣ Deck <b>10</b></span>
+      <span class="stat" id="stat-floor" title="Parade stop">🎪 Stop <b>1/15</b></span>
+      <span class="stat" id="stat-relics" title="Relics"></span>
+      <button id="btn-map" type="button" title="See the whole parade route (Tab)">🗺 Route</button>
+      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">♪</button>
+      <button id="btn-restart" type="button" title="Start a fresh parade">↻ New run</button>
+    </div>
+  </header>
+
+  <main id="arena-wrap">
+    <aside id="route-panel" aria-label="Parade route map">
+      <h2>PARADE ROUTE</h2>
+      <div id="route-map"></div>
+      <p id="route-legend">⚔ battle · ★ elite · ? event<br>🛒 shop · ☕ rest · 👑 BOSS</p>
+    </aside>
+
+    <section id="arena">
+      <div id="sky-decor" aria-hidden="true"></div>
+      <div id="chain-banner" aria-live="polite"></div>
+      <div id="foes"></div>
+      <div id="hero"></div>
+      <div id="float-layer" aria-hidden="true"></div>
+      <div id="banner"></div>
+      <div id="overlay"></div>
+    </section>
+  </main>
+
+  <footer id="hand-bar">
+    <div id="pile-draw" class="pile" title="Draw pile">
+      <div class="pile-card draw-pile-art">🕊</div>
+      <span>Draw <b id="draw-count">5</b></span>
+    </div>
+    <div id="energy-orb" title="Energy — spend it to play cards">
+      <b id="energy-now">3</b><small>/ <span id="energy-max">3</span></small>
+      <span>ENERGY</span>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="turn-box">
+      <div id="hint">Click a card, then a foe.<br>Keys <b>1–9</b> pick · <b>Space</b> ends turn</div>
+      <button id="btn-end" type="button">END TURN ➜</button>
+    </div>
+    <div id="pile-side">
+      <div class="pile small" title="Discard pile"><span>Discard <b id="discard-count">0</b></span></div>
+      <div class="pile small" title="Exhausted cards leave this battle"><span>Exhaust <b id="exhaust-count">0</b></span></div>
+    </div>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
